@@ -1,9 +1,65 @@
-import Image from "next/image";
+/*import Image from "next/image";*/
+'use client';//
+import { useState } from 'react';
 import styles from "./page.module.css";
 
 export default function Home() {
-  return (
-    <div className={styles.page}>
+  //logic part can be added here 
+  //---------- ข้อมูลภายในหน้าเว็บ (to-do list ที่จะนำไปแสดง)
+    const initialTasks = [
+      { id: 1, text: "Sleep", completed: false },
+      { id: 2, text: "Join React class", completed: false },
+      { id: 3, text: "Do react homework", completed: false },
+    ];
+    
+    //ใช้ useState เพื่อสร้าง State สำหรับเก็บ list
+    const [tasks, setTasks] = useState(initialTasks);
+    //สร้างฟังก์ชันสำหรับจัดการเมื่อมีการคลิก checkbox
+    const handleToggleTask = (id) => {
+      //สร้าง array ใหม่โดยการวนลูปอันเก่า
+      const updatedTasks = tasks.map(task => {
+        //ถ้าเจอ task ที่มี id ตรงกับที่คลิก
+        if (task.id === id) {
+          //ให่คืนค่า task ตัวเดิม แต่สลับค่า completed(จาก T->F , F->T)
+          return{ ...task, completed: !task.completed };
+        }
+        //ถ้าไม่ใช่ task ที่คลืก ก็คืนค่าตัวเดิมไปได้เลย
+        return task;
+      });
+    //update State ด้วย array ใหม่
+    setTasks(updatedTasks);
+};
+    return (
+      // --- UI Part ---
+      <main className = {styles.main}>
+        <div className={styles.todoAppContainer}>
+          <h1>Todo List App</h1>
+
+          <div className={styles.inputSection}>
+            <input type="text" placeholder= "Enter a new task.."/>
+            <button>Add</button>
+          </div>
+
+          <ul className={styles.taskList}>
+          {tasks.map((task) => (
+            <li key={task.id} className={styles.taskItem}>
+              <input
+                type='checkbox'
+                checked={task.completed}
+                onChange={() => handleToggleTask(task.id)} // <-- 5. เรียกใช้ฟังก์ชันเมื่อคลิก
+              />
+              {/* 6. เพิ่มเงื่อนไขเพื่อใส่ class สำหรับขีดฆ่า */}
+              <span className={task.completed ? styles.completedTask : ''}>
+                {task.text}
+              </span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </main>
+  );
+}
+    /*<div className={styles.page}>
       <main className={styles.main}>
         <Image
           className={styles.logo}
@@ -46,7 +102,8 @@ export default function Home() {
           </a>
         </div>
       </main>
-      <footer className={styles.footer}>
+      {/*------------ ส่วน fotter ลบออกทั้งหมด ไม่ใข้ --------*/
+      /*<footer className={styles.footer}>
         <a
           href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
           target="_blank"
@@ -89,7 +146,7 @@ export default function Home() {
           />
           Go to nextjs.org →
         </a>
-      </footer>
-    </div>
-  );
-}
+      </footer>*/
+    //</div>
+  //);
+//}

@@ -1,4 +1,79 @@
-.page {
+/* src/app/page.module.css (ฉบับแก้ไขที่ถูกต้อง) */
+
+/* src/app/page.module.css (Final Version) */
+
+.main {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  padding: 6rem;
+  min-height: 100vh;
+  background-color: #ffffff;
+}
+
+.todoAppContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+  font-family: sans-serif;
+  color: #000000;
+}
+
+.todoAppContainer h1 {
+  font-family: 'serif';
+  font-size: 3rem;
+  margin-bottom: 10px;
+}
+
+.inputSection input {
+  padding: 8px;
+  border: 1px solid #000;
+  font-size: 1rem;
+}
+
+.inputSection button {
+  padding: 8px 12px;
+  border: 1px solid #000;
+  background-color: #f0f0f0;
+  cursor: pointer;
+  font-size: 1rem;
+}
+
+.taskList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  width: 100%;
+}
+
+.taskItem {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.2rem;
+  margin-bottom: 8px;
+}
+
+.taskItem::before {
+  content: '•';
+  font-size: 1.5rem;
+  padding-right: 10px;
+}
+
+.taskItem input[type='checkbox'] {
+  width: 18px;
+  height: 18px;
+}
+
+.completedTask {
+  text-decoration: line-through;
+  color: #888;
+}
+
+
+/*.page {
   --gray-rgb: 0, 0, 0;
   --gray-alpha-200: rgba(var(--gray-rgb), 0.08);
   --gray-alpha-100: rgba(var(--gray-rgb), 0.05);
@@ -108,7 +183,7 @@ a.secondary {
 }
 
 /* Enable hover only on non-touch devices */
-@media (hover: hover) and (pointer: fine) {
+/*@media (hover: hover) and (pointer: fine) {
   a.primary:hover {
     background: var(--button-primary-hover);
     border-color: transparent;
